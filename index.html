@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026 九州10日慢旅｜手機互動旅行小冊（有牛美食版）</title>
+<style>
+:root {
+    --navy: #1E3A5F;
+    --navy-light: #2B4C7E;
+    --terracotta: #B8502C;
+    --terracotta-bg: #FFF7ED;
+    --sand: #F6F4F0;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --ok-bg: #DCFCE7;
+    --ok-fg: #166534;
+    --warn-bg: #FEE2E2;
+    --warn-fg: #991B1B;
+    --info-bg: #FEF3C7;
+    --info-fg: #92400E;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    margin: 0;
+    padding: 0 0 70px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.5;
+}
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.header-top {
+    padding: 12px 14px 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+.header-sub {
+    font-size: 11px;
+    color: #CBD5E1;
+}
+.badge-beef {
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+.search-bar-wrap {
+    padding: 0 14px 8px 14px;
+    display: flex;
+    gap: 6px;
+}
+.search-input {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+    outline: none;
+}
+.filter-chips {
+    display: flex;
+    gap: 6px;
+    padding: 0 14px 8px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+.f-chip {
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #E2E8F0;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.f-chip.active {
+    background: #FDE68A;
+    color: var(--navy);
+    font-weight: 700;
+    border-color: #FDE68A;
+}
+.day-tabs {
+    display: flex;
+    overflow-x: auto;
+    background: #162C49;
+    padding: 6px 10px;
+    gap: 6px;
+    scrollbar-width: none;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.day-tab {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #CBD5E1;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.25;
+}
+.day-tab strong { display: block; font-size: 12.5px; }
+.day-tab span { font-size: 10.5px; opacity: 0.85; }
+.day-tab.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    border-color: #FFFFFF;
+    font-weight: 700;
+}
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px;
+}
+.day-hero {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--navy);
+}
+.day-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.day-hero-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+}
+.day-hero-theme {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin-top: 2px;
+}
+.weather-toggle {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+.w-btn {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+.w-btn.active-sun {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #92400E;
+}
+.w-btn.active-rain {
+    background: #DBEAFE;
+    border-color: #3B82F6;
+    color: #1E40AF;
+}
+.weather-content {
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    color: #334155;
+    border-left: 3px solid var(--navy);
+}
+.weather-tip {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #4B5563;
+    font-weight: 600;
+}
+.item-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border-left: 4px solid #CBD5E1;
+}
+.item-card.highlight {
+    border-left-color: #F59E0B;
+    background: #FFFDF7;
+}
+.item-card.meal-card {
+    border-left-color: var(--terracotta);
+}
+.item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+.time-badge {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #EFF6FF;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+.cat-tag {
+    font-size: 11px;
+    color: #475569;
+    background: #F1F5F9;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.st-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: auto;
+}
+.st-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.st-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.st-info { background: var(--info-bg); color: var(--info-fg); }
+.act-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 4px 0 6px 0;
+}
+.rest-list {
+    background: var(--terracotta-bg);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 6px 0;
+}
+.rest-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #FED7AA;
+    font-size: 13px;
+}
+.rest-item:last-child { border-bottom: none; padding-bottom: 0; }
+.rest-item:first-child { padding-top: 0; }
+.rest-name-main { font-weight: 700; color: #9A3412; }
+.rest-name-alt { color: #374151; }
+.rest-price {
+    display: inline-block;
+    font-size: 11px;
+    background: #fff;
+    border: 1px solid #FDBA74;
+    color: #9A3412;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-top: 2px;
+}
+.meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+}
+.m-pill {
+    font-size: 11.5px;
+    background: #F3F4F6;
+    color: #374151;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+.item-note {
+    font-size: 12.5px;
+    color: #4B5563;
+    margin-top: 5px;
+}
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid #F1F5F9;
+}
+.btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: var(--navy);
+}
+.btn-map {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #1D4ED8;
+}
+.btn-social {
+    background: #FEF3C7;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+.sec-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.sec-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+}
+.stay-row {
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F5F9;
+}
+.stay-row:last-child { border-bottom: none; }
+.stay-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+.stay-title { font-weight: 700; font-size: 14px; color: var(--navy); }
+.stay-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 0;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+.chk-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--navy);
+}
+.chk-row.done span {
+    text-decoration: line-through;
+    color: #9CA3AF;
+}
+.jp-card {
+    background: #FAF8F5;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+.jp-card-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+.jp-card-txt { font-size: 18px; font-weight: 800; color: var(--terracotta); margin: 4px 0; }
+.jp-card-zh { font-size: 12.5px; color: var(--text); }
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 999;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+    background: #FFFDF9;
+    border-radius: 16px;
+    padding: 24px 20px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    border: 3px solid var(--terracotta);
+}
+.modal-jp {
+    font-size: 26px;
+    font-weight: 900;
+    color: #111827;
+    line-height: 1.4;
+    margin: 14px 0;
+}
+.modal-close {
+    margin-top: 16px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-top">
+        <div>
+            <div class="header-title">🇯🇵 2026 九州 10 日慢旅小冊</div>
+            <div class="header-sub">12/01(二)–12/10(四)｜少走路・包車・室內商場</div>
+        </div>
+        <span class="badge-beef">🥩 有牛美食版</span>
+    </div>
+    <div class="search-bar-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="🔍 搜尋餐廳、和牛、牛腸鍋、商場或景點..." oninput="renderApp()">
+    </div>
+    <div class="filter-chips" id="filterChips">
+        <button class="f-chip active" data-filter="all" onclick="setFilter('all', this)">全部項目</button>
+        <button class="f-chip" data-filter="beef" onclick="setFilter('beef', this)">🥩 必吃和牛／牛腸鍋</button>
+        <button class="f-chip" data-filter="meal" onclick="setFilter('meal', this)">🍲 全部美食／小吃</button>
+        <button class="f-chip" data-filter="shop" onclick="setFilter('shop', this)">🛍️ 逛街採買</button>
+        <button class="f-chip" data-filter="important" onclick="setFilter('important', this)">⚠️ 必訂位／重點提醒</button>
+    </div>
+    <nav class="day-tabs" id="dayTabs"></nav>
+</header>
+
+<main class="container" id="mainContainer"></main>
+
+<div class="modal-overlay" id="jpModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <div style="font-size:13px; font-weight:700; color:#B8502C;" id="modalTitle"></div>
+        <div class="modal-jp" id="modalJp"></div>
+        <div style="font-size:14px; color:#374151;" id="modalZh"></div>
+        <button class="modal-close" onclick="closeModal()">關閉大字卡</button>
+    </div>
+</div>
+
+<script>
+const TRIP_DATA = {"days": [{"day_num": 1, "date": "2026-12-01", "short_date": "12/01", "weekday": "二", "items": [{"time": "08:00–11:15", "cat": "航班", "activity": "桃園出發，抵達福岡", "rest": "", "price": "", "fee": "", "trans": "TPE T2 → FUK T1", "status": "已確認", "note": "抵達後預留入境、領行李時間。", "links": [], "is_highlight": false}, {"time": "11:15–12:30", "cat": "抵達", "activity": "入境、領行李", "rest": "", "price": "", "fee": "", "trans": "福岡機場 T1", "status": "", "note": "領完行李後可搭計程車或地鐵空港線前往飯店。", "links": [], "is_highlight": false}, {"time": "12:30–13:00", "cat": "移動", "activity": "前往飯店並寄放行李", "rest": "", "price": "", "fee": "", "trans": "TEN APARTMENT HOTEL Hakata Reisen", "status": "", "note": "正式入住時間 16:00。地鐵空港線「祇園站」2號出口／七隈線「櫛田神社前站」3號出口。", "links": [], "is_highlight": false}, {"time": "13:20–14:20", "cat": "餐飲", "activity": "福岡第一餐", "rest": "主選：みやけうどん（博多烏龍麵）\n備選1：博多川端どさんこ（味噌拉麵／炒飯）\n備選2：牛もつ鍋 川端（午餐牛腸鍋）", "price": "主選：¥500–1,000\n備選1：¥1,000–1,500\n備選2：¥1,000–1,500", "fee": "", "trans": "步行／短距離移動", "status": "", "note": "以博多老字號與在地日常餐館為主；遇排隊就換下一家。", "links": [], "is_highlight": false}, {"time": "14:30–15:15", "cat": "景點", "activity": "櫛田神社主殿短停留", "rest": "", "price": "", "fee": "免費", "trans": "計程車／短距離步行", "status": "", "note": "由最近可下車處進出，只看主殿，不繞行境內；約 20–30 分鐘。", "links": [], "is_highlight": false}, {"time": "15:15–16:15", "cat": "逛街", "activity": "博多 Riverain Mall、川端通前段購物", "rest": "", "price": "", "fee": "", "trans": "計程車／室內短距離步行", "status": "", "note": "只逛靠近入口的店家，累了可直接進咖啡店休息。", "links": [], "is_highlight": false}, {"time": "16:15–17:30", "cat": "逛街", "activity": "Canal City 博多運河城一帶", "rest": "", "price": "", "fee": "", "trans": "計程車／短距離步行", "status": "", "note": "室內連通商場，館內設有多處休息座椅。", "links": [], "is_highlight": false}, {"time": "18:00", "cat": "住宿", "activity": "回飯店正式 Check-in", "rest": "", "price": "", "fee": "", "trans": "TEN APARTMENT HOTEL Hakata Reisen", "status": "已確認", "note": "Check-in 16:00；Check-out 11:00。", "links": [], "is_highlight": false}, {"time": "19:00–20:30", "cat": "餐飲", "activity": "博多晚餐（黑毛和牛燒肉／牛腸鍋）", "rest": "主選：肉屋肉一 博多店（黑毛和牛燒肉；16:00 後營業）\n備選1：牛もつ鍋 川端（博多牛腸鍋）\n備選2：博多 なぎの木 中洲川端（水炊鍋・九州鄉土料理）", "price": "主選：依現場菜單\n備選1：¥3,000–4,000\n備選2：¥4,000–6,000", "fee": "", "trans": "步行／計程車", "status": "建議訂位", "note": "肉屋肉一為九州美食清單推薦；營業時間 16:00–24:00，抵達當日仍建議出發前確認營業與訂位。", "links": [{"label": "Threads 貼文", "url": "https://www.threads.com/@yolo.diary_/post/DfEtiDbk_m4/"}], "is_highlight": true}, {"time": "20:30–22:00", "cat": "逛街", "activity": "Canal City／博多 Riverain 室內自由購物", "rest": "", "price": "", "fee": "", "trans": "計程車／室內", "status": "", "note": "取消中洲河畔長距離散步，依體力提早回飯店休息。", "links": [], "is_highlight": false}], "backup": {"theme": "博多舊城短停＋Canal City", "sunny": "櫛田神社主殿短停＋Canal City", "rainy": "Canal City＋博多 Riverain Mall", "tip": "任何時候累了都可直接回飯店，不走中洲河畔；晚餐主選肉屋肉一黑毛和牛燒肉。"}}, {"day_num": 2, "date": "2026-12-02", "short_date": "12/02", "weekday": "三", "items": [{"time": "10:00–10:20", "cat": "移動", "activity": "飯店 → 天神（包車／計程車近點下車）", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車／計程車", "status": "", "note": "請司機於天神地下街或 ONE FUKUOKA 最近入口下車，減少地面步行。", "links": [], "is_highlight": false}, {"time": "10:20–11:00", "cat": "必吃小吃", "activity": "天神明太子麵包／福岡在地點心", "rest": "主選：Full Full 天神店（明太子麵包）\n備選1：福太郎 天神Terra店\n備選2：BOUL’ANGE 天神地下街店", "price": "主選：¥500–1,000\n備選1：¥500–1,200\n備選2：¥300–800", "fee": "Tabelog連結見「每日備案」", "trans": "天神室內／短距離步行", "status": "彈性安排", "note": "把清單中的 Full Full 天神店排在天神購物前；小份分食，保留午餐胃口。", "links": [{"label": "IG 貼文", "url": "https://www.instagram.com/reel/DXVtXTRD1kQ/"}], "is_highlight": true}, {"time": "11:10–12:30", "cat": "逛街", "activity": "ONE FUKUOKA BLDG：潮流品牌、生活選物、咖啡", "rest": "", "price": "", "fee": "購物另計", "trans": "全程室內／電梯移動", "status": "彈性安排", "note": "天神新地標商場，全程室內吹暖氣、搭電梯移動，館內設有多間咖啡廳可隨時休息。", "links": [], "is_highlight": false}, {"time": "12:40–13:50", "cat": "餐飲", "activity": "天神在地午餐（以地下連通、少走路為優先）", "rest": "主選：味の正福 アクロス店（烤魚定食）\n備選1：因幡うどん ソラリアステージ店（烏龍麵）\n備選2：博多おだいどこ まま魚（海鮮定食）", "price": "主選：¥1,000–2,000\n備選1：¥600–1,200\n備選2：¥1,000–2,000", "fee": "Tabelog連結見「每日備案」", "trans": "地下連通道／室內", "status": "彈性安排", "note": "皆位於天神站直結或地下連通商場內，免吹風淋雨；候位過久即切換備選。", "links": [], "is_highlight": false}, {"time": "14:00–15:20", "cat": "逛街", "activity": "福岡PARCO：潮流服飾、動漫雜貨、限定店", "rest": "", "price": "", "fee": "購物另計", "trans": "天神站直結／室內", "status": "", "note": "與天神站及地下街連通，建議搭電梯至高樓層再逐層往下逛。", "links": [], "is_highlight": false}, {"time": "15:30–16:50", "cat": "逛街", "activity": "Solaria Plaza：服飾、雜貨、地下連通", "rest": "", "price": "", "fee": "購物另計", "trans": "天神地下連通／室內", "status": "", "note": "與天神地下街直接連通，樓層動線平緩且設有休息座椅。", "links": [], "is_highlight": false}, {"time": "17:00–18:00", "cat": "逛街", "activity": "天神地下街＋岩田屋地下食品街：伴手禮補買", "rest": "", "price": "", "fee": "購物另計", "trans": "地下連通／室內", "status": "依體力調整", "note": "地下街可直通岩田屋本館 B2 食品街，適合採買伴手禮與甜點；體力不足可提早結束。", "links": [], "is_highlight": false}, {"time": "18:00–19:00", "cat": "休息", "activity": "咖啡休息／戰利品整理", "rest": "", "price": "", "fee": "餐飲另計", "trans": "室內咖啡廳", "status": "可提前用餐", "note": "在商場咖啡廳坐下休息並整理提袋，視體力決定是否提前吃晚餐或先送戰利品回飯店。", "links": [], "is_highlight": false}, {"time": "19:00–20:30", "cat": "餐飲", "activity": "天神在地晚餐（商場或地下街附近）", "rest": "主選：新三浦 天神店（百年水炊雞肉鍋）\n備選1：焼とりの八兵衛 ソラリアプラザ店（串燒）\n備選2：博多おだいどこ まま魚（海鮮料理）", "price": "主選：¥5,000–6,000\n備選1：¥3,000–5,000\n備選2：¥2,000–4,000", "fee": "主選、備選1建議訂位", "trans": "天神商場內 → 包車／計程車回飯店", "status": "建議訂位", "note": "主選「新三浦」為百年水炊鍋老店，建議提前訂位；餐後搭包車或計程車直接回飯店。", "links": [], "is_highlight": false}], "backup": {"theme": "天神明太子麵包＋潮流購物", "sunny": "Full Full＋ONE FUKUOKA＋PARCO／Solaria", "rainy": "天神地下街＋岩田屋／Solaria＋室內餐廳", "tip": "全日集中天神，包車／計程車只負責近點接送。"}}, {"day_num": 3, "date": "2026-12-03", "short_date": "12/03", "weekday": "四", "items": [{"time": "10:00–10:20", "cat": "移動", "activity": "飯店 → 博多站（包車／計程車近點下車）", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車／計程車", "status": "", "note": "請司機於博多口或筑紫口最近入口下車，全日集中於博多站連通商場。", "links": [], "is_highlight": false}, {"time": "10:20–11:10", "cat": "必吃小吃", "activity": "博多站必吃小吃：一站內完成", "rest": "主選：il FORNO del MIGNON（博多站現烤可頌）\n備選1：鈴懸 JR博多シティ いっぴん通り店（和菓子）\n備選2：伊都きんぐ 博多いっぴん通り店（草莓銅鑼燒）", "price": "主選：¥300–800\n備選1：¥500–1,500\n備選2：¥500–1,500", "fee": "小份分食，保留午餐胃口", "trans": "博多站內／室內", "status": "", "note": "MIGNON 為九州美食清單推薦，可由 1 人排隊購買分食；若排隊過長改買鈴懸或伊都きんぐ。", "links": [{"label": "IG 貼文", "url": "https://www.instagram.com/reel/DeWzz2aRip2/"}], "is_highlight": true}, {"time": "11:10–12:30", "cat": "逛街", "activity": "AMU PLAZA博多＋HANDS：潮流服飾、雜貨、文具", "rest": "", "price": "", "fee": "購物另計", "trans": "站內電梯／室內", "status": "", "note": "JR 博多 City 館內電梯移動，1–5 樓為 HANDS，逛累了各樓層皆有咖啡座可休息。", "links": [], "is_highlight": false}, {"time": "12:40–13:50", "cat": "餐飲", "activity": "博多在地午餐（站內／地下連通）", "rest": "主選：大地のうどん 博多駅ちかてん（牛蒡天婦羅烏龍麵）\n備選1：牧のうどん 博多バスターミナル店（博多軟烏龍麵）\n備選2：因幡うどん 博多デイトス店（老字號烏龍麵）", "price": "主選：¥700–1,500\n備選1：¥600–1,200\n備選2：¥600–1,200", "fee": "皆為福岡在地麵食", "trans": "博多站地下街／室內", "status": "彈性安排", "note": "三家皆在博多站地下街或相鄰的巴士總站大樓內，免出戶外吹風；依排隊長度切換。", "links": [], "is_highlight": false}, {"time": "14:00–15:15", "cat": "逛街", "activity": "博多阪急：流行服飾、美妝、地下食品街", "rest": "", "price": "", "fee": "購物另計", "trans": "與博多站直結／室內", "status": "", "note": "與 JR 博多 City 室內直結，B1 食品街伴手禮齊全，館內多處設有休息沙發。", "links": [], "is_highlight": false}, {"time": "15:20–16:30", "cat": "逛街", "activity": "KITTE博多／博多丸井：潮流品牌、生活雜貨", "rest": "", "price": "", "fee": "購物另計", "trans": "地下連通道／室內", "status": "彈性安排", "note": "可由博多站地下連通道直達 KITTE B1，全程免淋雨吹風。", "links": [], "is_highlight": false}, {"time": "16:40–18:00", "cat": "逛街", "activity": "Yodobashi Camera Multimedia Hakata：3C、玩具、生活用品", "rest": "", "price": "", "fee": "購物另計", "trans": "筑紫口短距離／室內電梯", "status": "", "note": "位於博多站筑紫口側，館內電梯直達各樓層，4 樓另有美食街與休息區。", "links": [], "is_highlight": false}, {"time": "18:15–20:00", "cat": "餐飲", "activity": "博多站周邊晚餐（海鮮／水炊鍋／牛腸鍋）", "rest": "主選：博多の海鮮料理 喜水丸 博多1番街店\n備選1：博多華味鳥 博多駅筑紫口店（水炊雞肉鍋）\n備選2：博多もつ鍋 やま中 博多店（博多牛腸鍋）", "price": "主選：¥2,000–4,000\n備選1：¥4,000–6,000\n備選2：¥5,000–6,000", "fee": "備選1、2建議訂位", "trans": "博多站內／筑紫口側", "status": "建議訂位", "note": "在地海鮮、水炊鍋或博多牛腸鍋；三家皆建議提前訂位。", "links": [], "is_highlight": false}, {"time": "20:00–20:45", "cat": "逛街／補買", "activity": "博多站最後補買：DEITOS、AMU EST；順路帶走努努雞（博多站 Ming 賣場）", "rest": "", "price": "", "fee": "購物另計", "trans": "站內室內 → 包車／計程車回飯店", "status": "可選", "note": "努努雞為冷吃炸雞外帶點心（作為回飯店宵夜），不另加餐廳停留；逛完直接搭車回飯店。", "links": [{"label": "IG 貼文", "url": "https://www.instagram.com/reel/DePAuiIzyCn/"}], "is_highlight": true}], "backup": {"theme": "博多小吃＋博多站潮流購物", "sunny": "AMU／HANDS＋博多阪急＋KITTE＋Yodobashi", "rainy": "博多站直結商場與地下樓層，不出站長走", "tip": "小吃分食，餐廳依排隊長度切換（喜水丸／華味鳥／やま中牛腸鍋）。"}}, {"day_num": 4, "date": "2026-12-04", "short_date": "12/04", "weekday": "五", "items": [{"time": "10:00–11:30", "cat": "移動", "activity": "福岡 → 糸島海岸", "rest": "", "price": "", "fee": "JR／計程車車資另計", "trans": "JR筑肥線＋計程車（或昭和巴士）", "status": "", "note": "冬季海風大且公車班距較長，建議搭 JR 至「筑前前原站」後改搭計程車包段移動，省時又少走路。", "links": [], "is_highlight": false}, {"time": "11:30–12:00", "cat": "逛街", "activity": "志摩の四季：在地農漁產直賣所", "rest": "", "price": "", "fee": "免費入場", "trans": "平面短距離步行", "status": "", "note": "室內農漁產直賣所，動線平坦好逛。", "links": [], "is_highlight": false}, {"time": "12:00–13:15", "cat": "餐飲", "activity": "糸島海景午餐", "rest": "主選：志摩の海鮮丼屋（JF糸島漁協直營）\n備選1：角屋食堂（在地定食・烏龍麵）\n備選2：ひなたうどん（糸島烏龍麵）", "price": "主選：¥1,000–2,000\n備選1：¥800–1,500\n備選2：¥800–1,500", "fee": "", "trans": "直賣所旁／短程計程車", "status": "建議訂位", "note": "主選為糸島漁協直營、使用在地新鮮魚貨；不排需要久候的網紅名店。", "links": [], "is_highlight": false}, {"time": "13:30–15:30", "cat": "景點／休息", "activity": "櫻井二見浦車邊短拍、夫婦岩遠眺", "rest": "", "price": "", "fee": "免費", "trans": "短程計程車／短距離步行", "status": "視天氣", "note": "請車輛在最近合法下車點接送，於觀景處遠眺白色鳥居與夫婦岩，不走沙灘與長海岸線。", "links": [], "is_highlight": false}, {"time": "15:30–17:00", "cat": "休息／購物", "activity": "海景咖啡室內休息、糸島伴手禮", "rest": "", "price": "", "fee": "餐飲／購物另計", "trans": "計程車／室內", "status": "視天氣", "note": "選有停車場、入口近的室內咖啡廳休息；不安排沿海步行。", "links": [], "is_highlight": false}, {"time": "17:15–19:00", "cat": "逛街", "activity": "AEON Mall 福岡伊都購物＋輕鬆晚餐", "rest": "", "price": "", "fee": "購物／餐飲另計", "trans": "計程車 → JR九大學研都市站回市區", "status": "視天氣", "note": "取消海邊等待夕陽；在大型室內商場補買藥妝、超市商品並用餐休息後搭 JR 回博多。", "links": [], "is_highlight": false}], "backup": {"theme": "糸島直賣所＋車邊海景＋商場", "sunny": "二見浦車邊短拍＋海景咖啡", "rainy": "志摩の四季＋AEON Mall 福岡伊都", "tip": "不走沙灘與海岸線，建議筑前前原站後改搭計程車包段移動。"}}, {"day_num": 5, "date": "2026-12-05", "short_date": "12/05", "weekday": "六", "items": [{"time": "10:00–11:30", "cat": "包車", "activity": "福岡飯店 → 下關・唐戶市場", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車", "status": "", "note": "週六高速公路易塞車，司機預留緩衝；同時可作為 12/4 糸島天氣不佳時的機動對調日。", "links": [], "is_highlight": false}, {"time": "11:30–12:45", "cat": "餐飲", "activity": "唐戶市場海鮮午餐", "rest": "主選：唐戶市場 活きいき馬関街（1樓攤位分食）\n備選1：市場食堂 よし（市場2樓）\n備選2：海轉唐戶市場壽司（市場2樓）", "price": "主選：¥1,500–3,000\n備選1：¥1,000–2,000\n備選2：¥2,000–4,000", "fee": "週六 10:00–15:00 營業", "trans": "市場內平面移動", "status": "彈性安排", "note": "週六馬関街攤位熱鬧，建議分頭採買壽司、河豚料理後至座位區分食；不想排隊可直接上2樓食堂。", "links": [], "is_highlight": false}, {"time": "12:45–14:00", "cat": "逛街", "activity": "下關・カモンワーフ：海產、伴手禮、海峽景觀", "rest": "", "price": "", "fee": "購物另計", "trans": "平面短距離步行", "status": "彈性安排", "note": "緊鄰唐戶市場，採最短平面動線逛海產伴手禮店。", "links": [], "is_highlight": false}, {"time": "14:00–18:15", "cat": "渡輪／逛街／包車", "activity": "唐戶棧橋 → 門司港（關門汽船約5分鐘）；海峽Plaza購物、門司港Retro短拍；可加吃伽哩本舗門司港（咖哩燒）", "rest": "", "price": "", "fee": "船票 ¥400／人＋包車會合", "trans": "關門汽船（5分鐘）＋包車回福岡", "status": "彈性安排", "note": "團員搭 5 分鐘渡輪過海，司機另行駕車至門司港會合；不走長距離海濱線，伽哩本舗招牌燒咖哩（牛肉／海鮮等）適合作為分享點心。", "links": [{"label": "Threads 貼文", "url": "https://www.threads.com/@ty.wei/post/De6FAZbk5U7/"}], "is_highlight": true}, {"time": "19:00–20:30", "cat": "餐飲", "activity": "回福岡後輕鬆晚餐（博多站周邊）", "rest": "主選：博多川端どさんこ 博多デイトス店\n備選1：因幡うどん 博多デイトス店\n備選2：牧のうどん 博多バスターミナル店", "price": "主選：¥1,000–2,000\n備選1：¥600–1,200\n備選2：¥600–1,200", "fee": "依回程時間彈性入店", "trans": "包車送至博多站／飯店", "status": "彈性安排", "note": "選前幾天沒吃到的一家，出餐快、免久候。", "links": [], "is_highlight": false}, {"time": "20:30–21:30", "cat": "休息", "activity": "回飯店休息、整理行李", "rest": "", "price": "", "fee": "", "trans": "TEN APARTMENT HOTEL Hakata Reisen", "status": "", "note": "取消夜間散步，22:00 前休息，準備隔天 Check-out 展開跨縣市包車行程。", "links": [], "is_highlight": false}], "backup": {"theme": "唐戶市場＋下關＋門司港", "sunny": "馬関街午餐＋カモンワーフ＋渡輪＋門司港海峽Plaza", "rainy": "市場2樓餐廳＋カモンワーフ＋海峽Plaza；大雨取消戶外短拍", "tip": "12/5 啟用包車；團員搭 5 分鐘渡輪，司機另行開車到門司港會合。"}}, {"day_num": 6, "date": "2026-12-06", "short_date": "12/06", "weekday": "日", "items": [{"time": "10:00–10:15", "cat": "住宿／包車", "activity": "TEN APARTMENT Check-out、包車接送", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車（行李全程隨車）", "status": "待確認", "note": "早餐請於 10:00 前完成；出發前確認行李箱空間與車輛冬季胎。", "links": [], "is_highlight": false}, {"time": "10:15–11:00", "cat": "包車", "activity": "福岡 → 太宰府", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車", "status": "", "note": "近點上下車。", "links": [], "is_highlight": false}, {"time": "11:00–11:40", "cat": "景點", "activity": "太宰府天滿宮主殿短停留", "rest": "", "price": "", "fee": "免費", "trans": "包車＋短距離步行", "status": "", "note": "司機於最近合法上下車點接送；只看主殿，不走完整境內。", "links": [], "is_highlight": false}, {"time": "11:40–13:00", "cat": "逛街／包車", "activity": "表參道前段伴手禮（約20分鐘）；點心擇1–2：天山布丁／天山草莓大福／梅枝餅 安武；福屋明太子茶泡飯可作備選", "rest": "", "price": "", "fee": "購物／點心另計", "trans": "短距離步行 → 包車往柳川", "status": "", "note": "不加排竈門神社；停留時間有限，點心擇 1–2 間分食即可，不必全收集。", "links": [{"label": "IG 貼文", "url": "https://www.instagram.com/reel/DZxaocEhvdO/"}], "is_highlight": true}, {"time": "13:00–14:10", "cat": "餐飲", "activity": "柳川蒸籠鰻魚午餐", "rest": "主選：日の出屋（柳川鰻魚飯）\n備選1：万榮堂（柳川鰻魚飯）\n備選2：古蓮 西鐵柳川站前店（鰻魚飯）", "price": "主選：¥3,500–5,500\n備選1：¥3,000–5,000\n備選2：¥3,000–5,000", "fee": "團體務必提前預約", "trans": "包車接送至店門口", "status": "建議訂位", "note": "柳川在地蒸籠鰻魚飯老店；團體用餐務必提前預約並確認座席。", "links": [], "is_highlight": false}, {"time": "14:20–15:20", "cat": "體驗", "activity": "柳川川下り・冬季こたつ舟（暖桌船坐著遊覽）", "rest": "", "price": "", "fee": "約 ¥2,200／人", "trans": "包車（行李留車上）", "status": "建議預約", "note": "搭乘冬季暖桌船坐著遊覽（約 60 分鐘），大件行李全程留置包車上，請司機於下船處近點接送。", "links": [], "is_highlight": false}, {"time": "15:30–17:00", "cat": "包車", "activity": "柳川 → 熊本市區（直達飯店休息）", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車", "status": "依路況調整", "note": "已略過熊本城入園（15:30 出發抵達熊本約 17:00，已過 16:30 最後入園時間），改為包車直達飯店與 SAKURA MACHI 休息。", "links": [], "is_highlight": false}, {"time": "17:00–17:30", "cat": "住宿", "activity": "KOKO Hotel Check-in", "rest": "", "price": "", "fee": "", "trans": "KOKO HOTEL Premier Kumamoto", "status": "已確認", "note": "Check-in 15:00；Check-out 11:00（位於 SAKURA MACHI 樓上，交通極便利）。", "links": [], "is_highlight": false}, {"time": "17:30–18:30", "cat": "逛街", "activity": "SAKURA MACHI Kumamoto：購物、咖啡休息", "rest": "", "price": "", "fee": "購物另計", "trans": "飯店連通區／室內電梯", "status": "", "note": "與飯店及巴士總站共構，全館以電梯移動，取代下通、上通商店街長距離步行。", "links": [], "is_highlight": false}, {"time": "19:00–20:30", "cat": "餐飲", "activity": "熊本特色晚餐", "rest": "主選：むつ五郎（熊本馬肉鄉土料理）\n備選1：馬料理専門 天國 本店（馬肉料理）\n備選2：勝烈亭 新市街本店（鹿兒島六白黑豚炸豬排）", "price": "主選：¥5,000–7,000\n備選1：¥8,000–10,000\n備選2：¥2,000–3,000", "fee": "主選、備選1建議訂位", "trans": "包車接送／短距離步行", "status": "建議訂位", "note": "熊本馬肉鄉土料理或在地名店炸豬排；不吃生食者可直接選勝烈亭。", "links": [], "is_highlight": false}, {"time": "20:30–21:30", "cat": "休息／補買", "activity": "飯店／SAKURA MACHI 自由時間", "rest": "", "price": "", "fee": "依體力", "trans": "室內", "status": "", "note": "不再加排夜間商店街，提早回房休息。", "links": [], "is_highlight": false}], "backup": {"theme": "太宰府短停＋柳川鰻魚／こたつ舟＋熊本", "sunny": "太宰府主殿＋柳川冬季こたつ舟＋SAKURA MACHI", "rainy": "太宰府縮短；若川下り停航，改柳川午餐後提早到 SAKURA MACHI", "tip": "已移除熊本城入園（17:00 直達飯店）；柳川船班與團體鰻魚午餐務必預約。"}}, {"day_num": 7, "date": "2026-12-07", "short_date": "12/07", "weekday": "一", "items": [{"time": "10:00", "cat": "住宿／包車", "activity": "KOKO Hotel Check-out、包車準時出發", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車（熊本 → 高千穗峽）", "status": "已確認", "note": "早餐與行李請於 10:00 前完成，準時出發以確保趕上 12:30 划船報到。", "links": [], "is_highlight": false}, {"time": "10:00–12:00", "cat": "包車", "activity": "熊本 → 高千穗峽", "rest": "", "price": "", "fee": "包車費依合約", "trans": "山區包車", "status": "", "note": "12 月山區需留意積雪、結冰與起霧路況。", "links": [], "is_highlight": false}, {"time": "12:00–12:30", "cat": "報到", "activity": "司機近點下車、步行至划船報到處", "rest": "", "price": "", "fee": "停車 ¥1,000／次（確認是否含包車費）", "trans": "包車＋必要短距離步行", "status": "預留緩衝", "note": "高千穗划船報到處仍需走一段陡坡與石階，請穿防滑鞋並預留上下階梯緩衝時間。", "links": [], "is_highlight": false}, {"time": "12:30–13:00", "cat": "體驗", "activity": "高千穗峽自己划船", "rest": "", "price": "", "fee": "¥5,100／艘（最多 3 人）", "trans": "高千穗峽", "status": "必須預約", "note": "乘船日前 2 週官網開放網路預約（目標 12:30）；風雨、水位或安全因素可能停航。", "links": [], "is_highlight": false}, {"time": "13:00–13:30", "cat": "逛街／移動", "activity": "划船結束、包車接回；道之驛高千穗伴手禮短停", "rest": "", "price": "", "fee": "購物另計", "trans": "包車＋短距離步行", "status": "", "note": "取消真名井瀑布與峽谷步道長走；只在商店與休息區短停。", "links": [], "is_highlight": false}, {"time": "13:30–14:15", "cat": "餐飲", "activity": "高千穗午餐（高千穗牛／宮崎雞南蠻）", "rest": "主選：たかちほ食堂（高千穗牛・雞南蠻定食）\n備選1：ともえまる食堂（在地定食・烏龍麵）\n備選2：道の駅高千穂 レストラン（高千穗牛・地方料理）", "price": "主選：¥1,000–2,000\n備選1：¥1,000–2,000\n備選2：¥1,000–2,000", "fee": "", "trans": "包車接送", "status": "快速用餐／確認營業日", "note": "以高千穗牛、宮崎雞南蠻等地方料理為主；候位過久就立即換店。", "links": [], "is_highlight": false}, {"time": "14:15–15:45", "cat": "包車", "activity": "高千穗 → 阿蘇草千里", "rest": "", "price": "", "fee": "包車費依合約", "trans": "山區包車", "status": "最晚 14:15 出發", "note": "實際車程依冬季山區路況調整。", "links": [], "is_highlight": false}, {"time": "15:45–16:30", "cat": "逛街／景觀", "activity": "ニュー草千里：山ノ駅物產館、咖啡、室內觀景", "rest": "", "price": "", "fee": "餐飲／購物另計", "trans": "包車到入口／室內", "status": "視天氣／管制", "note": "取消草原散步；從館內或入口附近看草千里、牛馬與山景，依天氣短暫拍照。", "links": [], "is_highlight": false}, {"time": "16:30–17:45", "cat": "包車", "activity": "阿蘇草千里 → 黑川溫泉", "rest": "", "price": "", "fee": "包車費依合約", "trans": "山區包車", "status": "最晚 16:30 出發", "note": "若路況延誤，縮短草千里停留時間，不延後出發。", "links": [], "is_highlight": false}, {"time": "17:45", "cat": "住宿", "activity": "優彩 Check-in", "rest": "", "price": "", "fee": "旅館免費停車", "trans": "湯峡の響き 優彩", "status": "已確認", "note": "請事先告知旅館預計抵達時間（15:00 後可入住）。", "links": [], "is_highlight": false}, {"time": "18:00–18:40", "cat": "溫泉", "activity": "黑川溫泉：先在旅館內泡湯", "rest": "", "price": "", "fee": "依住宿方案", "trans": "湯峡の響き 優彩", "status": "", "note": "晚餐前不安排遠距離溫泉街散步，直接在館內享受溫泉。", "links": [], "is_highlight": false}, {"time": "19:00 左右", "cat": "餐飲", "activity": "旅館晚餐", "rest": "主選：優彩館內會席晚餐（若住宿方案有含）", "price": "依訂房方案", "fee": "", "trans": "湯峡の響き 優彩", "status": "確認晚餐時間", "note": "實際開餐時間以旅館通知為準（常見為 18:00 或 19:00）；若晚餐為 18:00，需與旅館協調或調整當日停留。", "links": [], "is_highlight": false}], "backup": {"theme": "高千穗划船＋ニュー草千里＋黑川溫泉", "sunny": "划船＋ニュー草千里室內觀景／物產館", "rainy": "道之驛高千穗＋ニュー草千里／阿蘇火山博物館", "tip": "取消高千穗峽步道與草原散步；仍需留意划船報到陡坡與階梯。"}}, {"day_num": 8, "date": "2026-12-08", "short_date": "12/08", "weekday": "二", "items": [{"time": "10:00–10:15", "cat": "住宿／包車", "activity": "優彩 Check-out、包車出發", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車（黑川 → 由布院）", "status": "已確認", "note": "早餐與晨湯請於 10:00 前完成；飯店固定 10:00 退房。", "links": [], "is_highlight": false}, {"time": "10:15–11:30", "cat": "包車", "activity": "黑川溫泉 → 由布院", "rest": "", "price": "", "fee": "包車費依合約", "trans": "山區包車", "status": "", "note": "冬季山區路況不佳時預留 15–30 分鐘緩衝。", "links": [], "is_highlight": false}, {"time": "11:30–12:10", "cat": "景點", "activity": "金鱗湖車邊短停、近湖觀景", "rest": "", "price": "", "fee": "免費", "trans": "包車＋短距離步行", "status": "視天氣", "note": "不繞湖；體力不足或遇雨天可直接改由布院站前室內商店購物。", "links": [], "is_highlight": false}, {"time": "12:15–13:15", "cat": "餐飲", "activity": "由布院午餐（豐後牛釜飯／在地食堂）", "rest": "主選：由布まぶし 心 湯布院駅前店（豐後牛釜飯／亦供豐後雞・鰻魚）\n備選1：陽だまり食堂（大分鄉土定食）\n備選2：田舎庵（烏龍麵・蕎麥麵）", "price": "主選：¥2,000–3,000\n備選1：¥1,000–2,000\n備選2：¥800–1,500", "fee": "", "trans": "由布院站前區", "status": "彈性安排", "note": "由布院美食清單推薦（招牌豐後牛釜飯三吃）；如候位較久改選備案並留足 13:15 逛街時間。", "links": [{"label": "IG 貼文", "url": "https://www.instagram.com/reel/DZxaocEhvdO/"}, {"label": "Threads 貼文", "url": "https://www.threads.com/@ty.wei/post/De6FAZbk5U7/"}], "is_highlight": true}, {"time": "13:15–15:30", "cat": "逛街", "activity": "湯之坪街道分段購物＋小吃擇 1–2：Milch 起司蛋糕／布丁、telato 抹茶冰淇淋、吉吾炸雞、5toku 抹茶拿鐵、金賞可樂餅、鞠智銅鑼燒", "rest": "", "price": "", "fee": "購物／小吃另計", "trans": "包車分段接送＋短距離步行", "status": "", "note": "只在當日開店且順路時挑 1–2 間；司機分段接送，不需為吃店走完整條街。", "links": [{"label": "IG 貼文", "url": "https://www.instagram.com/reel/DZxaocEhvdO/"}], "is_highlight": true}, {"time": "15:30–16:15", "cat": "包車", "activity": "由布院 → 別府", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車", "status": "", "note": "", "links": [], "is_highlight": false}, {"time": "16:15–17:15", "cat": "逛街", "activity": "ゆめタウン別府：超市、藥妝、伴手禮", "rest": "", "price": "", "fee": "購物另計", "trans": "包車／室內", "status": "", "note": "大型室內購物中心，取代別府站市場與北高架商店街長距離步行；館內有電梯與休息區。", "links": [], "is_highlight": false}, {"time": "17:15–18:15", "cat": "餐飲", "activity": "別府鄉土料理晚餐", "rest": "主選：味処よね田（大分鄉土料理・雞天）\n備選1：別府甘味茶屋（糰子汁・雞天定食）\n備選2：民芸茶屋 味蔵（地獄蒸・鄉土料理）", "price": "主選：¥1,000–2,000\n備選1：¥1,000–2,000\n備選2：¥1,000–3,000", "fee": "", "trans": "包車接送", "status": "確認末點時間", "note": "以糰子汁、大分名物雞天（とり天）、地獄蒸等地方料理為主。", "links": [], "is_highlight": false}, {"time": "18:15–18:30", "cat": "包車", "activity": "前往 AMANEK 飯店", "rest": "", "price": "", "fee": "合作停車場 ¥600／晚", "trans": "包車", "status": "", "note": "つるみカーパーク ¥600／晚（出場再入場另計），請向包車公司確認停車費分擔。", "links": [], "is_highlight": false}, {"time": "18:30", "cat": "住宿", "activity": "AMANEK Check-in", "rest": "", "price": "", "fee": "", "trans": "AMANEK BEPPU YULA-RE", "status": "已確認", "note": "Check-in 15:00；Check-out 11:00。", "links": [], "is_highlight": false}, {"time": "19:30–21:00", "cat": "休息／逛街", "activity": "飯店頂樓溫泉；有體力再回ゆめタウン別府", "rest": "", "price": "", "fee": "依現場", "trans": "館內／包車短程", "status": "", "note": "不安排別府站周邊散步，優先泡飯店溫泉休息。", "links": [], "is_highlight": false}], "backup": {"theme": "由布院分段購物＋ゆめタウン別府", "sunny": "金鱗湖近點短停＋湯之坪前段購物", "rainy": "由布院站前商店＋ゆめタウン別府", "tip": "司機分段接送，不從金鱗湖一路走回車站；午餐招牌為豐後牛釜飯。"}}, {"day_num": 9, "date": "2026-12-09", "short_date": "12/09", "weekday": "三", "items": [{"time": "10:00–10:15", "cat": "住宿／包車", "activity": "AMANEK Check-out、包車出發", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車（行李全程隨車）", "status": "已確認", "note": "早餐請於 10:00 前完成，行李全程放包車。", "links": [], "is_highlight": false}, {"time": "10:15–11:00", "cat": "包車", "activity": "別府 → 九州自然動物公園 African Safari", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車", "status": "", "note": "出發前請先確認包車車型能否直接駛入自駕 Safari 區（若不可則搭乘園區叢林巴士）。", "links": [], "is_highlight": false}, {"time": "11:00–13:00", "cat": "景點", "activity": "九州自然動物公園：叢林巴士／車行 Safari", "rest": "", "price": "", "fee": "入園 ¥2,600＋叢林巴士 ¥1,500／人", "trans": "叢林巴士／包車車內", "status": "叢林巴士現場先到先得", "note": "不排步行動物區；抵達後優先購買最早班次叢林巴士，或直接包車進入車行 Safari 區觀賞。", "links": [], "is_highlight": false}, {"time": "13:00–13:45", "cat": "包車", "activity": "九州自然動物公園 → 別府市區", "rest": "", "price": "", "fee": "包車費依合約", "trans": "包車", "status": "", "note": "", "links": [], "is_highlight": false}, {"time": "13:45–14:45", "cat": "餐飲", "activity": "別府午餐（在地洋食／雞天食堂）", "rest": "主選：レストラン リボン（老字號洋食・漢堡排・雞天）\n備選1：西野食堂（在地定食）\n備選2：道々の輩（在地食堂）", "price": "主選：¥1,000–2,000\n備選1：¥800–1,500\n備選2：¥1,000–2,000", "fee": "", "trans": "包車接送", "status": "彈性安排", "note": "別府在地常客型洋食／雞天食堂；候位超過 20–30 分鐘就換店。", "links": [], "is_highlight": false}, {"time": "15:00–16:00", "cat": "逛街", "activity": "ゆめタウン別府：伴手禮、超市、藥妝補買", "rest": "", "price": "", "fee": "購物另計", "trans": "包車／室內", "status": "", "note": "使用電梯與休息區；16:00 準時離開別府返回福岡。", "links": [], "is_highlight": false}, {"time": "16:00–19:00", "cat": "包車", "activity": "別府 → 福岡市區", "rest": "", "price": "", "fee": "包車費依合約", "trans": "高速公路包車", "status": "", "note": "車程約 2.5–3 小時，依路況於高速公路服務區預留上廁所與休息時間。", "links": [], "is_highlight": false}, {"time": "19:00–19:30", "cat": "住宿／包車", "activity": "福岡 Check-in、包車行程結束", "rest": "", "price": "", "fee": "", "trans": "福岡住宿 TBD（建議博多站周邊）", "status": "待確認", "note": "確認最終下車地點與行李搬運；建議住宿選在博多站周邊，方便隔日購物與前往機場。", "links": [], "is_highlight": false}, {"time": "19:45", "cat": "餐飲", "activity": "福岡最後一晚晚餐（水炊鍋／牛腸鍋）", "rest": "主選：水たき 長野（博多水炊雞肉鍋）\n備選1：牛もつ鍋 川端（博多牛腸鍋）\n備選2：博多 なぎの木 中洲川端（水炊・九州鄉土料理）", "price": "主選：¥5,000–7,000\n備選1：¥3,000–4,000\n備選2：¥4,000–6,000", "fee": "主選需電話預約", "trans": "計程車／步行", "status": "建議訂位", "note": "選前幾天沒吃到的一家，不排久候店。", "links": [], "is_highlight": false}], "backup": {"theme": "車行 Safari＋ゆめタウン別府＋福岡", "sunny": "叢林巴士／車行 Safari＋商場購物", "rainy": "園區照常營業；臨時休園就直改ゆめタウン別府", "tip": "不排步行動物區；16:00 準時離開別府；晚餐水炊鍋或牛腸鍋。"}}, {"day_num": 10, "date": "2026-12-10", "short_date": "12/10", "weekday": "四", "items": [{"time": "10:00", "cat": "集合", "activity": "飯店大廳集合、確認補買清單", "rest": "", "price": "", "fee": "", "trans": "福岡住宿 TBD", "status": "", "note": "早餐請於 10:00 前完成。", "links": [], "is_highlight": false}, {"time": "10:00–10:30", "cat": "住宿", "activity": "Check-out、寄放行李", "rest": "", "price": "", "fee": "", "trans": "福岡住宿 TBD", "status": "待飯店確認", "note": "退房後將行李寄放飯店櫃台（或博多站大型置物櫃）。", "links": [], "is_highlight": false}, {"time": "10:30–12:30", "cat": "逛街", "activity": "JR博多 City／KITTE博多／博多阪急擇一購物", "rest": "", "price": "", "fee": "購物另計", "trans": "計程車到入口／室內電梯", "status": "當天決定", "note": "只選與飯店、寄放行李點最順的一區，不跨區移動。", "links": [], "is_highlight": false}, {"time": "12:30–13:30", "cat": "餐飲", "activity": "福岡最後一餐", "rest": "主選：牧のうどん 博多バスターミナル店\n備選1：因幡うどん 博多デイトス店\n備選2：喜水丸 博多1番街店", "price": "主選：¥600–1,200\n備選1：¥600–1,200\n備選2：¥1,000–2,500", "fee": "", "trans": "博多站內／相鄰商場", "status": "視排隊狀況", "note": "離站近、出餐快，候位過久就換下一家。", "links": [], "is_highlight": false}, {"time": "13:30–16:00", "cat": "逛街", "activity": "博多站連通商場補買藥妝、家電、伴手禮", "rest": "", "price": "", "fee": "購物另計", "trans": "室內／電梯", "status": "", "note": "同一站區完成清單，16:00 準時停止購物，不再前往天神。", "links": [], "is_highlight": false}, {"time": "16:00–16:30", "cat": "行李", "activity": "回飯店取行李、最後整理", "rest": "", "price": "", "fee": "", "trans": "福岡住宿 TBD", "status": "", "note": "確認護照、退稅單與隨身／託運行李分配。", "links": [], "is_highlight": false}, {"time": "16:30–17:30", "cat": "移動", "activity": "前往福岡機場", "rest": "", "price": "", "fee": "計程車約 ¥1,500–2,000／地鐵 ¥260", "trans": "計程車／地鐵空港線", "status": "", "note": "博多站至福岡機場車程僅約 15–20 分鐘，已預留充足緩衝時間。", "links": [], "is_highlight": false}, {"time": "17:30–20:55", "cat": "機場", "activity": "報到、托運、免稅店補買", "rest": "", "price": "", "fee": "購物另計", "trans": "福岡機場 T1 國際線", "status": "", "note": "建議 18:00 前抵達報到櫃台；入關後可在免稅店最後補買博多通饅頭、福太郎仙貝等伴手禮。", "links": [], "is_highlight": false}, {"time": "20:55–22:40", "cat": "航班", "activity": "福岡 → 桃園", "rest": "", "price": "", "fee": "", "trans": "FUK T1 → TPE T2", "status": "已確認", "note": "平安返抵台灣。", "links": [], "is_highlight": false}], "backup": {"theme": "博多站連通商場補買＋回台灣", "sunny": "JR博多 City＋KITTE博多擇一", "rainy": "博多阪急＋地下連通商場", "tip": "只逛同一站區，16:00 停止購物並回飯店取行李前往機場。"}}], "stays_flights": [{"type": "航班", "period": "12/1 (二)", "name": "TPE T2 → FUK T1", "checkin": "08:00", "checkout": "11:15", "note": "直飛；抵達後預留入境與領行李時間"}, {"type": "住宿", "period": "12/1–12/6（5晚）", "name": "TEN APARTMENT HOTEL Hakata Reisen", "checkin": "16:00", "checkout": "11:00", "note": "定點連住 5 晚；包車上下車處與停車安排請先與司機確認"}, {"type": "住宿", "period": "12/6–12/7（1晚）", "name": "KOKO HOTEL Premier Kumamoto", "checkin": "15:00", "checkout": "11:00", "note": "與 SAKURA MACHI 共構；包車司機依當日行程安排停車"}, {"type": "住宿", "period": "12/7–12/8（1晚）", "name": "黒川温泉 湯峡の響き 優彩", "checkin": "15:00", "checkout": "10:00", "note": "旅館提供免費停車；請事先告知抵達時間並確認晚餐開餐時間"}, {"type": "住宿", "period": "12/8–12/9（1晚）", "name": "AMANEK BEPPU YULA-RE", "checkin": "15:00", "checkout": "11:00", "note": "合作停車場つるみカーパーク ¥600／晚（出場再入場另計）"}, {"type": "住宿", "period": "12/9–12/10（1晚）", "name": "福岡住宿 TBD（建議博多站周邊）", "checkin": "待訂", "checkout": "待訂", "note": "定案後更新飯店名稱、地址與包車最終下車點"}, {"type": "航班", "period": "12/10 (四)", "name": "FUK T1 → TPE T2", "checkin": "20:55", "checkout": "22:40", "note": "建議 18:00 前抵達福岡機場 T1 報到"}], "overview": [{"day": "Day 1", "date": "12/01 (二)", "area": "福岡市區（博多・川端・運河城・和牛燒肉）", "hotel": "TEN APARTMENT HOTEL Hakata Reisen"}, {"day": "Day 2", "date": "12/02 (三)", "area": "福岡市區（天神商場・地下街全攻略）", "hotel": "TEN APARTMENT HOTEL Hakata Reisen"}, {"day": "Day 3", "date": "12/03 (四)", "area": "福岡市區（博多站連通百貨・牛腸鍋／海鮮）", "hotel": "TEN APARTMENT HOTEL Hakata Reisen"}, {"day": "Day 4", "date": "12/04 (五)", "area": "糸島海岸（直賣所・二見浦・AEON伊都）", "hotel": "TEN APARTMENT HOTEL Hakata Reisen"}, {"day": "Day 5", "date": "12/05 (六)", "area": "下關唐戶市場・關門汽船・門司港燒咖哩", "hotel": "TEN APARTMENT HOTEL Hakata Reisen"}, {"day": "Day 6", "date": "12/06 (日)", "area": "太宰府・柳川暖桌船＆鰻魚・熊本馬肉／豬排", "hotel": "KOKO HOTEL Premier Kumamoto"}, {"day": "Day 7", "date": "12/07 (一)", "area": "高千穗峽划船＆高千穗牛・阿蘇草千里・黑川溫泉", "hotel": "黒川温泉 湯峡の響き 優彩"}, {"day": "Day 8", "date": "12/08 (二)", "area": "金鱗湖・由布院豐後牛釜飯・別府", "hotel": "AMANEK BEPPU YULA-RE"}, {"day": "Day 9", "date": "12/09 (三)", "area": "九州自然動物公園 Safari・返回福岡", "hotel": "福岡住宿 TBD（建議博多站周邊）"}, {"day": "Day 10", "date": "12/10 (四)", "area": "博多站最後補買・福岡機場返台", "hotel": "溫暖的家（TPE T2 22:40 抵達）"}], "ref_links": [{"category": "住宿訂房", "name": "TEN APARTMENT", "url": "https://www.tenapartment.com/modern-japanese-apartment"}, {"category": "住宿訂房", "name": "KOKO HOTEL", "url": "https://www.jtb.co.jp/kokunai-hotel/htl/8306045/"}, {"category": "住宿訂房", "name": "黑川溫泉 優彩", "url": "https://www.kurokawaonsen.or.jp/oyado/innInfo.php?intYKey=23"}, {"category": "住宿訂房", "name": "AMANEK 別府", "url": "https://amanekhotels.jp/beppu/rooms/"}, {"category": "官方／景點", "name": "明太重", "url": "https://www.mentaiju.com/menu?wovn=zh-CHT"}, {"category": "官方／景點", "name": "牛腸鍋 やま中", "url": "https://motsunabe-yamanaka.com/hakata/"}, {"category": "官方／景點", "name": "水炊鍋 とり田", "url": "https://toriden.com/"}, {"category": "官方／景點", "name": "柳川川下り", "url": "https://yanagawakk.co.jp/faq.html"}, {"category": "官方／景點", "name": "太宰府天滿宮", "url": "https://www.dazaifutenmangu.or.jp/"}, {"category": "官方／景點", "name": "元祖本吉屋", "url": "https://www.motoyoshiya.jp/english/"}, {"category": "官方／景點", "name": "福岡塔", "url": "https://www.fukuokatower.co.jp/"}, {"category": "官方／景點", "name": "Palm Beach Restaurant", "url": "https://pb-gardens.com/palmbeach/"}, {"category": "官方／景點", "name": "SUGANOYA", "url": "https://service.suganoya.com/ginzadori/"}, {"category": "官方／景點", "name": "勝烈亭", "url": "https://hayashi-sangyo.jp/"}, {"category": "官方／景點", "name": "高千穗峽划船", "url": "https://takachiho-kanko.info/boat/detail.php?month=12&year=2026"}, {"category": "官方／景點", "name": "高千穗牛燒肉 和", "url": "https://www.takachiho-kanko.info/gourmet/31/"}, {"category": "官方／景點", "name": "由布院釜飯", "url": "https://www.yufumabushi-shin.com/index.html"}, {"category": "官方／景點", "name": "地獄蒸工房 鐵輪", "url": "https://www.city.beppu.oita.jp/sisetu/sangyou_kankou/11kankou_11-17jikgokumushi.html"}, {"category": "官方／景點", "name": "別府地獄巡遊", "url": "https://beppu-jigoku.com/fee/index.html"}, {"category": "官方／景點", "name": "東洋軒", "url": "https://www.toyoken-beppu.co.jp/delivery/"}, {"category": "Tabelog 美食", "name": "Full Full Pan to Wine（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40067859/"}, {"category": "Tabelog 美食", "name": "福太郎 天神Terra店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40035304/"}, {"category": "Tabelog 美食", "name": "BOUL'ANGE 天神地下街店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40061728/"}, {"category": "Tabelog 美食", "name": "味の正福 アクロス店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40003955/"}, {"category": "Tabelog 美食", "name": "因幡うどん ソラリアステージ店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40000690/"}, {"category": "Tabelog 美食", "name": "博多おだいどこ まま魚（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40036846/"}, {"category": "Tabelog 美食", "name": "新三浦 天神店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40000066/"}, {"category": "Tabelog 美食", "name": "焼とりの八兵衛 Solaria Plaza店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400103/40036913/"}, {"category": "Tabelog 美食", "name": "むっちゃん万十 博多巴士總站店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40034085/"}, {"category": "Tabelog 美食", "name": "鈴懸 JR博多City いっぴん通り店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40027145/"}, {"category": "Tabelog 美食", "name": "伊都きんぐ 博多いっぴん通り店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40044787/"}, {"category": "Tabelog 美食", "name": "大地のうどん 博多駅ちかてん（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40035066/"}, {"category": "Tabelog 美食", "name": "牧のうどん 博多巴士總站店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40042204/"}, {"category": "Tabelog 美食", "name": "因幡うどん 博多Deitos店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40005857/"}, {"category": "Tabelog 美食", "name": "博多海鮮料理 喜水丸 博多1番街店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40058853/"}, {"category": "Tabelog 美食", "name": "博多華味鳥 博多站筑紫口店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40026475/"}, {"category": "Tabelog 美食", "name": "博多もつ鍋 やま中 博多店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40055183/"}, {"category": "Tabelog 美食", "name": "唐戶市場 活きいき馬関街（Tabelog）", "url": "https://tabelog.com/tw/yamaguchi/A3502/A350201/35000430/"}, {"category": "Tabelog 美食", "name": "市場食堂 よし（Tabelog）", "url": "https://tabelog.com/tw/yamaguchi/A3502/A350201/35000011/"}, {"category": "Tabelog 美食", "name": "海轉唐戶市場壽司（Tabelog）", "url": "https://tabelog.com/tw/yamaguchi/A3502/A350201/35000220/"}, {"category": "Tabelog 美食", "name": "博多川端どさんこ 博多Deitos店（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4001/A400101/40045519/"}, {"category": "Tabelog 美食", "name": "日の出屋・柳川（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4008/A400806/40013951/"}, {"category": "Tabelog 美食", "name": "万榮堂・柳川（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4008/A400806/40039307/"}, {"category": "Tabelog 美食", "name": "古蓮・柳川（Tabelog）", "url": "https://tabelog.com/tw/fukuoka/A4008/A400806/40004960/"}, {"category": "Tabelog 美食", "name": "むつ五郎・熊本（Tabelog）", "url": "https://tabelog.com/tw/kumamoto/A4301/A430101/43000053/"}, {"category": "Tabelog 美食", "name": "馬料理専門 天國 本店（Tabelog）", "url": "https://tabelog.com/tw/kumamoto/A4301/A430101/43000092/"}, {"category": "Tabelog 美食", "name": "勝烈亭 新市街本店（Tabelog）", "url": "https://tabelog.com/tw/kumamoto/A4301/A430101/43000307/"}, {"category": "官方／景點", "name": "ONE FUKUOKA BLDG（官方）", "url": "https://onefukuoka-building.jp/"}, {"category": "官方／景點", "name": "福岡PARCO（官方）", "url": "https://fukuoka.parco.jp/"}, {"category": "官方／景點", "name": "JR博多City（官方）", "url": "https://www.jrhakatacity.com/"}, {"category": "官方／景點", "name": "唐戶市場 活きいき馬関街（官方）", "url": "https://www.karatoichiba.com/bakangai/"}, {"category": "官方／景點", "name": "關門汽船 唐戶⇔門司港（官方）", "url": "https://www.kanmon-kisen.co.jp/route/kanmon.html"}, {"category": "官方／景點", "name": "門司港Retro 海峽Plaza（官方）", "url": "https://www.kaikyo-plaza.com/"}, {"category": "官方／景點", "name": "柳川觀光開發・川下り（官方）", "url": "https://www.yanagawakk.co.jp/"}, {"category": "官方／景點", "name": "ニュー草千里（官方）", "url": "https://www.newkusasenri.com/"}, {"category": "官方／景點", "name": "高千穗划船天候FAQ（官方）", "url": "https://takachiho-kanko.info/faq/"}, {"category": "官方／景點", "name": "ゆめタウン別府（官方）", "url": "https://www.izumi.jp/tenpo/beppu/access"}, {"category": "官方／景點", "name": "九州自然動物公園營業資訊（官方）", "url": "https://africansafari.co.jp/information/"}, {"category": "官方／景點", "name": "九州自然動物公園FAQ（官方）", "url": "https://africansafari.co.jp/faq/"}]};
+
+let currentTab = 'day-1';
+let currentFilter = 'all';
+let weatherModes = {};
+
+const DEFAULT_CHECKLISTS = {
+    pre: [
+        { id: 'pre1', text: 'Visit Japan Web 填寫入境審查與海關申報 QR Code' },
+        { id: 'pre2', text: '12/07 12:30 高千穗峽划船官網預約（乘船日前 2 週開放）' },
+        { id: 'pre3', text: '12/06 柳川蒸籠鰻魚（日の出屋）＆冬季暖桌船團體預約' },
+        { id: 'pre4', text: '12/07 黑川溫泉 優彩 確認晚餐開餐時間' },
+        { id: 'pre5', text: '12/01 肉屋肉一燒肉、12/02、12/03、12/06、12/09 晚餐訂位' },
+        { id: 'pre6', text: '包車確認：12/5–12/9 接送點、行李空間與山區冬季胎' },
+        { id: 'pre7', text: '12/09 福岡最後一晚住宿定案並通知包車司機' }
+    ],
+    pack: [
+        { id: 'pk1', text: '護照正本（效期 6 個月以上）、日幣現金、海外回饋信用卡' },
+        { id: 'pk2', text: '日本上網卡 / eSIM、行動電源（務必放隨身手提行李）' },
+        { id: 'pk3', text: '防風保暖外套、發熱衣、圍巾手套（阿蘇・高千穗・黑川寒冷）' },
+        { id: 'pk4', text: '好走防滑平底鞋（12/07 高千穗峽划船報到需走斜坡與石階）' },
+        { id: 'pk5', text: '折疊晴雨傘、保濕乳液、護唇膏、個人常備藥品' },
+        { id: 'pk6', text: '折疊購物袋 / 行李秤（天神、博多站、ゆめタウン別府採買用）' }
+    ],
+    shop: [
+        { id: 'sh1', text: '博多通りもん（博多通饅頭）— 博多站／機場' },
+        { id: 'sh2', text: '福太郎 めんべい（明太子仙貝）— 天神／博多站／機場' },
+        { id: 'sh3', text: 'Full Full 明太子法國麵包 — Day 2 天神店' },
+        { id: 'sh4', text: 'il FORNO del MIGNON 迷你可頌 — Day 3 博多站' },
+        { id: 'sh5', text: '努努雞（冷吃炸雞外帶宵夜）— Day 3 博多站 Ming' },
+        { id: 'sh6', text: '伊都きんぐ 草莓銅鑼燒 / 鈴懸和菓子 — 博多站' },
+        { id: 'sh7', text: '太宰府 梅枝餅（安武）/ 天山草莓大福 — Day 6' },
+        { id: 'sh8', text: '由布院 Milch 起司蛋糕 / 鞠智銅鑼燒 — Day 8' }
+    ]
+};
+
+const JP_PHRASES = [
+    {
+        title: '餐廳點餐：請推薦招牌和牛／牛腸鍋',
+        jp: 'おすすめの和牛・もつ鍋を\n人数分お願いします。',
+        zh: '麻煩幫我們上依人數份量的招牌和牛或牛腸鍋。'
+    },
+    {
+        title: '計程車／包車：請在最近入口下車',
+        jp: '歩く距離を短くしたいので、\n一番近い入口で降ろしてください。',
+        zh: '我們希望減少步行距離，請讓我們在離入口最近的地方下車。'
+    },
+    {
+        title: '飯店櫃台：入住前／退房後寄放行李',
+        jp: 'チェックイン前（チェックアウト後）ですが、\n荷物を預かっていただけますか？',
+        zh: '雖然還沒到入住時間（已經退房了），請問可以先寄放行李嗎？'
+    },
+    {
+        title: '商場購物：辦理免稅結帳',
+        jp: '免税（タックスフリー）の\n手続きをお願いします。',
+        zh: '麻煩幫我辦理免稅手續。（結帳時請出示護照正本）'
+    }
+];
+
+function getSavedChecks() {
+    try {
+        return JSON.parse(localStorage.getItem('kyushu2026_beef_checks') || '{}');
+    } catch (e) {
+        return {};
+    }
+}
+
+function toggleCheck(id) {
+    const saved = getSavedChecks();
+    saved[id] = !saved[id];
+    localStorage.setItem('kyushu2026_beef_checks', JSON.stringify(saved));
+    renderApp();
+}
+
+function gmapUrl(q) {
+    const clean = q.replace(/（.*?）|\(.*?\)/g, '').trim();
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(clean + ' 九州');
+}
+
+function esc(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function buildTabs() {
+    const tabsEl = document.getElementById('dayTabs');
+    let html = `<button class="day-tab ${currentTab==='overview'?'active':''}" onclick="selectTab('overview')"><strong>總覽</strong><span>航班住宿</span></button>`;
+    TRIP_DATA.days.forEach(d => {
+        const key = 'day-' + d.day_num;
+        html += `<button class="day-tab ${currentTab===key?'active':''}" onclick="selectTab('${key}')"><strong>D${d.day_num}</strong><span>${d.short_date}(${d.weekday})</span></button>`;
+    });
+    html += `<button class="day-tab ${currentTab==='all'?'active':''}" onclick="selectTab('all')"><strong>10日全覽</strong><span>連續檢視</span></button>`;
+    html += `<button class="day-tab ${currentTab==='tools'?'active':''}" onclick="selectTab('tools')"><strong>工具箱</strong><span>日語/清單</span></button>`;
+    tabsEl.innerHTML = html;
+}
+
+function selectTab(tab) {
+    currentTab = tab;
+    buildTabs();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.f-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (currentTab === 'overview' || currentTab === 'tools') {
+        currentTab = 'all';
+        buildTabs();
+    }
+    renderApp();
+}
+
+function setWeather(dayNum, mode) {
+    weatherModes[dayNum] = mode;
+    renderApp();
+}
+
+function openModal(idx) {
+    const p = JP_PHRASES[idx];
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalJp').innerHTML = esc(p.jp).replace(/\n/g, '<br>');
+    document.getElementById('modalZh').textContent = p.zh;
+    document.getElementById('jpModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('jpModal').classList.remove('open');
+}
+
+function itemMatches(it, query) {
+    if (currentFilter === 'beef') {
+        const combined = [it.activity, it.rest, it.note].join(' ');
+        if (!['牛', '肉屋肉一', 'もつ鍋', '漢堡排'].some(k => combined.includes(k))) return false;
+    } else if (currentFilter === 'meal') {
+        if (!it.rest && !it.cat.includes('餐') && !it.cat.includes('小吃')) return false;
+    } else if (currentFilter === 'shop') {
+        if (!it.cat.includes('逛街') && !it.cat.includes('補買') && !it.cat.includes('購物')) return false;
+    } else if (currentFilter === 'important') {
+        if (!it.status || it.status === '已確認' || it.status === '彈性安排' || it.status === '可選') return false;
+    }
+    if (!query) return true;
+    const blob = [it.time, it.cat, it.activity, it.rest, it.trans, it.note, it.status].join(' ').toLowerCase();
+    return blob.includes(query);
+}
+
+function renderItemCard(it) {
+    const isMeal = Boolean(it.rest);
+    const cls = ['item-card'];
+    if (it.is_highlight) cls.push('highlight');
+    if (isMeal) cls.push('meal-card');
+    
+    let stBadge = '';
+    if (it.status) {
+        let stCls = 'st-info';
+        if (it.status.includes('已確認')) stCls = 'st-ok';
+        else if (['必須', '待確認', '待飯店', '最晚'].some(k => it.status.includes(k))) stCls = 'st-warn';
+        stBadge = `<span class="st-badge ${stCls}">${esc(it.status)}</span>`;
+    }
+    
+    let restHtml = '';
+    if (it.rest) {
+        const rLines = it.rest.split('\n');
+        const pLines = it.price ? it.price.split('\n') : [];
+        let rows = rLines.map((rLn, i) => {
+            const pLn = pLines[i] || '';
+            const pClean = pLn.includes('：') ? pLn.split('：')[1] : pLn;
+            const isMain = rLn.startsWith('主選：');
+            const shopName = rLn.replace(/^(主選|備選1|備選2)：/, '');
+            return `<div class="rest-item">
+                <div>
+                    <div class="${isMain?'rest-name-main':'rest-name-alt'}">${isMain?'★ ':''}${esc(rLn)}</div>
+                    ${pClean ? `<span class="rest-price">${esc(pClean)}</span>` : ''}
+                </div>
+                <a class="btn-link btn-map" href="${gmapUrl(shopName)}" target="_blank" rel="noopener">📍地圖</a>
+            </div>`;
+        }).join('');
+        restHtml = `<div class="rest-list">${rows}</div>`;
+    }
+    
+    let metaHtml = '';
+    if (it.trans || it.fee) {
+        metaHtml = `<div class="meta-pills">
+            ${it.trans ? `<span class="m-pill">🚗 ${esc(it.trans)}</span>` : ''}
+            ${it.fee ? `<span class="m-pill">💴 ${esc(it.fee)}</span>` : ''}
+        </div>`;
+    }
+    
+    let actionBtns = [];
+    if (!isMeal && !['航班', '抵達', '集合', '行李'].includes(it.cat)) {
+        actionBtns.push(`<a class="btn-link btn-map" href="${gmapUrl(it.activity)}" target="_blank" rel="noopener">📍 Google Maps 導航</a>`);
+    }
+    if (it.links && it.links.length) {
+        it.links.forEach(lk => {
+            actionBtns.push(`<a class="btn-link btn-social" href="${esc(lk.url)}" target="_blank" rel="noopener">🔗 ${esc(lk.label)}</a>`);
+        });
+    }
+    const actionsHtml = actionBtns.length ? `<div class="action-row">${actionBtns.join('')}</div>` : '';
+    
+    return `<div class="${cls.join(' ')}">
+        <div class="item-top">
+            <span class="time-badge">${esc(it.time)}</span>
+            <span class="cat-tag">${esc(it.cat)}</span>
+            ${stBadge}
+        </div>
+        <div class="act-name">${esc(it.activity)}</div>
+        ${restHtml}
+        ${metaHtml}
+        ${it.note ? `<div class="item-note">${esc(it.note)}</div>` : ''}
+        ${actionsHtml}
+    </div>`;
+}
+
+function renderDayBlock(d, query) {
+    const filtered = d.items.filter(it => itemMatches(it, query));
+    if (filtered.length === 0 && (query || currentFilter !== 'all')) return '';
+    
+    const wMode = weatherModes[d.day_num] || 'sunny';
+    const bak = d.backup || {};
+    const wText = wMode === 'sunny' ? (bak.sunny || '') : (bak.rainy || '');
+    
+    return `<section class="day-section">
+        <div class="day-hero">
+            <div class="day-hero-top">
+                <div>
+                    <h2 class="day-hero-title">DAY ${String(d.day_num).padStart(2,'0')}｜${esc(d.date)}（週${esc(d.weekday)}）</h2>
+                    <div class="day-hero-theme">${esc(bak.theme || '')}</div>
+                </div>
+            </div>
+            <div class="weather-toggle">
+                <button class="w-btn ${wMode==='sunny'?'active-sun':''}" onclick="setWeather(${d.day_num}, 'sunny')">☀️ 晴天動線</button>
+                <button class="w-btn ${wMode==='rainy'?'active-rain':''}" onclick="setWeather(${d.day_num}, 'rainy')">☔ 雨天備案</button>
+            </div>
+            <div class="weather-content">
+                <div>${esc(wText)}</div>
+                ${bak.tip ? `<div class="weather-tip">💡 ${esc(bak.tip)}</div>` : ''}
+            </div>
+        </div>
+        ${filtered.map(renderItemCard).join('')}
+    </section>`;
+}
+
+function renderOverview() {
+    const sfHtml = TRIP_DATA.stays_flights.map(sf => `
+        <div class="stay-row">
+            <div class="stay-top">
+                <span class="stay-title">${sf.type==='航班'?'✈️':'🏨'} ${esc(sf.name)}</span>
+                ${sf.type==='住宿' && !sf.name.includes('TBD') ? `<a class="btn-link btn-map" href="${gmapUrl(sf.name)}" target="_blank">📍地圖</a>` : ''}
+            </div>
+            <div class="stay-sub"><strong>${esc(sf.period)}</strong>｜${sf.type==='航班'?'出發':'入住'} ${esc(sf.checkin)} ・ ${sf.type==='航班'?'抵達':'退房'} ${esc(sf.checkout)}</div>
+            <div class="stay-sub">${esc(sf.note)}</div>
+        </div>
+    `).join('');
+    
+    const ovHtml = TRIP_DATA.overview.map(o => `
+        <div class="stay-row" style="cursor:pointer;" onclick="selectTab('day-${o.day.replace('Day ','')}')">
+            <div class="stay-top">
+                <span class="stay-title" style="color:#B8502C;">${esc(o.day)}（${esc(o.date)}）</span>
+                <span style="font-size:11px; color:#1D4ED8;">查看行程 ›</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:700; margin:2px 0;">${esc(o.area)}</div>
+            <div class="stay-sub">🏨 ${esc(o.hotel)}</div>
+        </div>
+    `).join('');
+    
+    return `
+        <div class="sec-card">
+            <h3>✈️ 航班與住宿總覽（點擊地圖可直接導航）</h3>
+            ${sfHtml}
+        </div>
+        <div class="sec-card">
+            <h3>📅 10 日每日路線一覽（點擊可跳轉當日）</h3>
+            ${ovHtml}
+        </div>
+    `;
+}
+
+function renderTools() {
+    const saved = getSavedChecks();
+    const renderChkGroup = (title, items) => {
+        const doneCount = items.filter(i => saved[i.id]).length;
+        const rows = items.map(i => `
+            <label class="chk-row ${saved[i.id]?'done':''}">
+                <input type="checkbox" ${saved[i.id]?'checked':''} onchange="toggleCheck('${i.id}')">
+                <span>${esc(i.text)}</span>
+            </label>
+        `).join('');
+        return `<div class="sec-card">
+            <h3>${title}（已完成 ${doneCount}/${items.length}）</h3>
+            ${rows}
+        </div>`;
+    };
+    
+    const jpHtml = JP_PHRASES.map((p, idx) => `
+        <div class="jp-card" onclick="openModal(${idx})">
+            <div class="jp-card-lbl">${esc(p.title)}（點擊放大出示）</div>
+            <div class="jp-card-txt">${esc(p.jp).replace(/\n/g, '<br>')}</div>
+            <div class="jp-card-zh">${esc(p.zh)}</div>
+        </div>
+    `).join('');
+    
+    const linksHtml = TRIP_DATA.ref_links.map(lk => `
+        <div class="stay-row" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+                <span class="cat-tag">${esc(lk.category)}</span>
+                <div style="font-size:13px; font-weight:600; margin-top:2px;">${esc(lk.name)}</div>
+            </div>
+            <a class="btn-link" href="${esc(lk.url)}" target="_blank" rel="noopener">開啟 ›</a>
+        </div>
+    `).join('');
+    
+    return `
+        <div class="sec-card">
+            <h3>🗣️ 實用日語指差溝通卡（點擊可全螢幕大字顯示）</h3>
+            ${jpHtml}
+        </div>
+        ${renderChkGroup('✅ 行前預約與確認檢核表', DEFAULT_CHECKLISTS.pre)}
+        ${renderChkGroup('🧳 12 月九州冬季行李清單', DEFAULT_CHECKLISTS.pack)}
+        ${renderChkGroup('🎁 九州必買伴手禮清單', DEFAULT_CHECKLISTS.shop)}
+        <div class="sec-card">
+            <h3>🔗 全部 Tabelog 與官方參考連結庫（共 ${TRIP_DATA.ref_links.length} 筆）</h3>
+            ${linksHtml}
+        </div>
+    `;
+}
+
+function renderApp() {
+    const main = document.getElementById('mainContainer');
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    
+    if (q) {
+        const html = TRIP_DATA.days.map(d => renderDayBlock(d, q)).join('');
+        main.innerHTML = html || `<div class="sec-card" style="text-align:center; color:#6B7280;">找不到符合「${esc(q)}」的行程項目</div>`;
+        return;
+    }
+    
+    if (currentTab === 'overview') {
+        main.innerHTML = renderOverview();
+    } else if (currentTab === 'tools') {
+        main.innerHTML = renderTools();
+    } else if (currentTab === 'all') {
+        main.innerHTML = TRIP_DATA.days.map(d => renderDayBlock(d, '')).join('');
+    } else if (currentTab.startsWith('day-')) {
+        const num = parseInt(currentTab.replace('day-', ''), 10);
+        const d = TRIP_DATA.days.find(x => x.day_num === num);
+        main.innerHTML = d ? renderDayBlock(d, '') : '';
+    }
+}
+
+buildTabs();
+renderApp();
+</script>
+</body>
+</html>
